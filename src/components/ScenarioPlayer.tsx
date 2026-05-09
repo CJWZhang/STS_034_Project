@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Scenario } from '#/data/modules'
+import { CardUnlock } from '#/components/CardUnlock'
 
 type Stage =
   | 'intro'
@@ -10,9 +10,15 @@ type Stage =
   | 'option-1'
   | 'pre-conclusion'
   | 'conclusion'
-  | 'done'
+  | 'card'
 
-export function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
+export function ScenarioPlayer({
+  scenario,
+  moduleSlug,
+}: {
+  scenario: Scenario
+  moduleSlug: string
+}) {
   const [stage, setStage] = useState<Stage>('intro')
   const [chosenIndex, setChosenIndex] = useState<0 | 1 | null>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -42,21 +48,16 @@ export function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
       if (scenario.conclusion) {
         setStage('pre-conclusion')
       } else {
-        setStage('done')
+        setStage('card')
       }
     } else if (stage === 'conclusion') {
-      setStage('done')
+      setStage('card')
     }
   }
 
   function choose(i: 0 | 1) {
     setChosenIndex(i)
     setStage(i === 0 ? 'option-0' : 'option-1')
-  }
-
-  function restart() {
-    setChosenIndex(null)
-    setStage('intro')
   }
 
   return (
@@ -141,45 +142,7 @@ export function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
         </div>
       )}
 
-      {stage === 'done' && (
-        <div className="rounded-lg border border-border bg-surface-1 p-12 text-center fade-up">
-          <span className="eyebrow">Complete</span>
-          <h2 className="font-display tracking-display mt-3 text-4xl text-fg">
-            Scenario complete.
-          </h2>
-          {chosenIndex !== null && (
-            <p className="mt-6 text-fg-muted">
-              You chose{' '}
-              <span className="text-fg font-medium">
-                {scenario.choices[chosenIndex].label}
-              </span>
-              .
-            </p>
-          )}
-          {!scenario.conclusion && (
-            <p className="mt-3 text-sm text-fg-subtle">
-              The conclusion video will appear here once it&apos;s added.
-            </p>
-          )}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to="/extras"
-              className="btn-primary group inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium text-sm"
-            >
-              Extra resources
-              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={restart}
-              className="btn-secondary inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium text-sm"
-            >
-              <RotateCcw className="size-4" />
-              Restart scenario
-            </button>
-          </div>
-        </div>
-      )}
+      {stage === 'card' && <CardUnlock moduleSlug={moduleSlug} />}
     </div>
   )
 }
@@ -191,12 +154,8 @@ function StageIndicator({
   stage: Stage
   hasConclusion: boolean
 }) {
-  const steps: Array<{
-    key: string
-    label: string
-    active: boolean
-    done: boolean
-  }> = [
+  type Step = { key: string; label: string; active: boolean; done: boolean }
+  const steps: Array<Step> = [
     {
       key: 'intro',
       label: 'Intro',
@@ -212,17 +171,14 @@ function StageIndicator({
         'option-1',
         'pre-conclusion',
         'conclusion',
-        'done',
+        'card',
       ].includes(stage),
     },
     {
       key: 'outcome',
       label: 'Outcome',
       active: stage === 'option-0' || stage === 'option-1',
-      done:
-        stage === 'pre-conclusion' ||
-        stage === 'conclusion' ||
-        stage === 'done',
+      done: ['pre-conclusion', 'conclusion', 'card'].includes(stage),
     },
   ]
   if (hasConclusion) {
@@ -230,9 +186,15 @@ function StageIndicator({
       key: 'conclusion',
       label: 'Behind the scenes',
       active: stage === 'pre-conclusion' || stage === 'conclusion',
-      done: stage === 'done',
+      done: stage === 'card',
     })
   }
+  steps.push({
+    key: 'card',
+    label: 'Card',
+    active: stage === 'card',
+    done: false,
+  })
 
   return (
     <ol className="flex items-center justify-center gap-2 flex-wrap">

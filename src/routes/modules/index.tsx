@@ -1,12 +1,22 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
 import { modules } from '#/data/modules'
+import { JudgmentDeck } from '#/components/JudgmentDeck'
 
 export const Route = createFileRoute('/modules/')({ component: ModulesIndex })
 
 function ModulesIndex() {
   return (
-    <div>
+    <div className="relative">
+      <div className="aurora">
+        <div className="aurora__blob aurora__blob--1" />
+        <div className="aurora__blob aurora__blob--2" />
+        <div className="aurora__blob aurora__blob--3" />
+        <div className="aurora__blob aurora__blob--4" />
+        <div className="aurora__blob aurora__blob--5" />
+        <div className="aurora__blob aurora__blob--6" />
+      </div>
+
       <section className="relative bg-mesh overflow-hidden border-b border-border">
         <div className="absolute inset-0 hairline-grid pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-20">
@@ -16,12 +26,10 @@ function ModulesIndex() {
             <span className="eyebrow">Course outline</span>
           </div>
           <h1 className="font-display tracking-display text-5xl sm:text-6xl md:text-[5.5rem] leading-[0.92] text-fg max-w-4xl">
-            Three modules,{' '}
-            <span className="text-gradient-fade">in order</span>.
+            Three modules{' '}
           </h1>
           <p className="mt-8 max-w-xl text-lg text-fg-muted leading-relaxed">
-            You can jump around, but each module builds on the last. Set
-            aside an afternoon and take them straight through.
+            Watch the scenarios presented and follow with your best judgement.
           </p>
         </div>
       </section>
@@ -71,13 +79,19 @@ function ModulesIndex() {
       </section>
 
       <section className="border-t border-border">
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <JudgmentDeck />
+        </div>
+      </section>
+
+      <section className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 text-center">
           <span className="eyebrow">Going Deeper</span>
           <h2 className="font-display tracking-display mt-4 text-4xl md:text-5xl text-fg">
             Extra resources.
           </h2>
           <p className="mt-4 text-fg-muted max-w-xl mx-auto leading-relaxed">
-            A curated set of follow-on materials — papers, courses, talks,
+            A curated set of follow-on materials including papers, courses, talks,
             tools.
           </p>
           <Link

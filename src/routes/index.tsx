@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
+import { Globe } from '#/components/Globe'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -17,6 +18,16 @@ function Home() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 hairline-grid pointer-events-none" />
+        <div className="hidden lg:block absolute top-20 right-4 xl:right-12 z-10">
+          <Globe className="size-[28rem] xl:size-[32rem] focus:outline-none" />
+          <div className="mt-4 w-[28rem] xl:w-[32rem] pl-4 pr-2 text-right">
+            <span className="eyebrow">Why the globe?</span>
+            <p className="mt-2 text-sm text-fg-muted leading-relaxed">
+              AI is not used in isolation. Every prompt touches a wider system
+              of people, data, trust, and responsibility.
+            </p>
+          </div>
+        </div>
         <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-32">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface-1/50 backdrop-blur-sm">
             <span className="size-1.5 rounded-full bg-fg" />
@@ -26,17 +37,16 @@ function Home() {
           </div>
 
           <h1 className="font-display tracking-display mt-10 text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] leading-[0.92] text-fg max-w-5xl">
-            Understand AI{' '}
+            Use AI{' '}
             <span className="text-gradient-fade">
-              well enough to talk about it
+              without losing your
             </span>{' '}
-            safely.
+            judgment.
           </h1>
 
           <p className="mt-10 max-w-xl text-lg text-fg-muted leading-relaxed">
-            Three short modules on how modern AI systems work, where they
-            fail, and what governance and alignment actually mean — for people
-            who want a working mental model without a textbook.
+            Build your AI Common Sense. Three short modules for college students on when to trust AI, when
+            to question it, and when not to use it at all.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-3">
@@ -49,7 +59,7 @@ function Home() {
             </Link>
             <Link
               to="/modules/$moduleId"
-              params={{ moduleId: 'foundations' }}
+              params={{ moduleId: 'scenario-1' }}
               className="btn-secondary inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium text-sm"
             >
               <span className="font-mono text-fg-subtle">/</span>
@@ -62,26 +72,28 @@ function Home() {
       <section className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 py-24">
           <div className="flex items-center gap-4 mb-16">
-            <span className="font-mono text-xs text-fg-subtle">§ 01</span>
+            <span className="font-mono text-xs text-fg-subtle">
+              § 01 — Before you begin
+            </span>
             <span className="h-px flex-1 bg-border" />
-            <span className="eyebrow">What is AI, really?</span>
+            <span className="eyebrow">Why AI safety matters</span>
           </div>
 
           <div className="grid md:grid-cols-3 gap-px bg-border rounded-lg overflow-hidden">
             <Card
               num="01"
-              title="A different kind of software"
-              body="Traditional software runs the rules a human wrote. Modern AI learns patterns from data, so its behaviour depends on what it was trained on — not just on the code."
+              title="AI does not “know” the way you do"
+              body="AI Chatbots generate output from patterns in data. That means they can sound fluent, confident, and helpful, even when they are wrong."
             />
             <Card
               num="02"
-              title="Built from neural networks"
-              body="Today's most capable systems are large neural networks trained on huge text and image collections. They are good at things we did not explicitly program them to do."
+              title="Fluent does not mean trustworthy"
+              body="A polished answer can still contain false citations, incorrect assumptions, missing context, or private information you should not have shared."
             />
             <Card
               num="03"
-              title="Useful, but not infallible"
-              body="They hallucinate, reproduce bias, and can be misused. Safety is about understanding those failure modes well enough to deploy AI responsibly."
+              title="Your judgment is the safety layer"
+              body="Using AI well means knowing when to verify, when to share, when to protect privacy, and when not to use AI at all."
             />
           </div>
         </div>
@@ -91,14 +103,17 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 py-24 text-center">
           <span className="eyebrow">Continue</span>
           <h2 className="font-display tracking-display mt-4 text-4xl md:text-6xl text-fg">
-            Ready to begin?
+            Ready to test your AI judgment?
           </h2>
+          <p className="mt-6 text-fg-muted">
+            Three short interactive modules.
+          </p>
           <Link
             to="/modules"
             className="btn-secondary mt-12 inline-flex items-center gap-3 px-6 py-3.5 rounded-md font-medium text-sm"
           >
             <span className="font-mono text-xs">/</span>
-            Open the course
+            Start the training
             <ArrowRight className="size-4" />
           </Link>
         </div>

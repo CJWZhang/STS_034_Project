@@ -1,0 +1,26 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# Source video folders (originals) — not needed in deploy
+scenario_1/
+scenario_2/
+scenario_3/
+
+# Repo / editor metadata
+.git
+.idea
+.vscode
+.claude
+
+# NOTE: public/videos/ is intentionally NOT ignored so Vercel uploads them.

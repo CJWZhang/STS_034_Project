@@ -7,6 +7,7 @@ import {
   type ScenarioModule,
 } from '#/data/modules'
 import { ScenarioPlayer } from '#/components/ScenarioPlayer'
+import { CardUnlock } from '#/components/CardUnlock'
 
 export const Route = createFileRoute('/modules/$moduleId')({
   component: ModuleDetail,
@@ -152,7 +153,7 @@ function ScenarioModuleView({
         </div>
       </header>
       <section className="max-w-5xl mx-auto px-6 py-8">
-        <ScenarioPlayer scenario={module.scenario} />
+        <ScenarioPlayer scenario={module.scenario} moduleSlug={module.slug} />
       </section>
       <ModuleFooter next={next} />
     </article>
@@ -185,6 +186,9 @@ function LessonModuleView({
             </div>
           </div>
         ))}
+      </section>
+      <section className="max-w-3xl mx-auto px-6 pb-20">
+        <CardUnlock moduleSlug={module.slug} />
       </section>
       <ModuleFooter next={next} />
     </article>

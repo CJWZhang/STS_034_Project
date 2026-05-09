@@ -39,77 +39,73 @@ export type Module = LessonModule | ScenarioModule
 
 export const modules: Array<Module> = [
   {
-    slug: 'foundations',
-    format: 'lesson',
+    slug: 'scenario-1',
+    format: 'scenario',
     number: 1,
-    title: 'AI Foundations',
-    tagline: 'How modern AI systems actually work.',
+    title: 'Trust',
+    tagline: 'Should we trust?',
     summary:
-      'Build a solid mental model of machine learning, neural networks, and large language models — the substrate that every safety conversation rests on.',
-    duration: '~45 min',
+      'Watch the scenario play out, then pick how you would respond. Your choice plays the matching outcome, followed by a debrief.',
+    duration: '~10 min',
     objectives: [
-      'Distinguish AI, machine learning, and deep learning.',
-      'Describe how a neural network learns from data.',
-      'Explain at a high level how a large language model generates text.',
+      'Recognize the decision point in the scenario.',
+      'Reason through the trade-offs of each option before choosing.',
+      'Reflect on your choice using the debrief.',
     ],
-    lessons: [
-      {
-        title: 'From rules to learning',
-        body: 'Classical software follows rules a human wrote. Machine learning flips that: you give the system examples and it learns the rule. The shift matters because once a system learns from data, its behavior depends on that data — not just on code review.',
-      },
-      {
-        title: 'Neural networks in one paragraph',
-        body: 'A neural network is a stack of simple math operations with millions (or billions) of adjustable numbers called parameters. Training nudges those parameters so the network maps inputs to the outputs you want. Deep learning is just neural networks with many layers.',
-      },
-      {
-        title: 'How an LLM predicts the next token',
-        body: 'Large language models are trained to predict the next token in a sequence. After enough training on enough text, that single objective produces systems that can summarize, translate, code, and reason. Capability emerges; it is not directly programmed.',
-      },
-      {
-        title: 'Why this matters for safety',
-        body: 'Because behavior is learned rather than written, we cannot inspect a function and see what the model will do. That is the gap the rest of this course tries to close.',
-      },
-    ],
+    scenario: {
+      intro: '/videos/scenario-1/intro.mp4',
+      choices: [
+        {
+          label: 'ChatGPT',
+          description: ' Choose to ask ChatGPT\n.',
+          video: '/videos/scenario-1/option-1.mp4',
+        },
+        {
+          label: 'Article',
+          description: 'Read the Given Article.',
+          video: '/videos/scenario-1/option-2.mp4',
+        },
+      ],
+      conclusion: '/videos/scenario-1/conclusion.mp4',
+    },
   },
   {
-    slug: 'alignment',
-    format: 'lesson',
+    slug: 'scenario-2',
+    format: 'scenario',
     number: 2,
-    title: 'AI Alignment & Safety',
-    tagline: 'Getting AI systems to do what we actually want.',
+    title: 'Privacy',
+    tagline: 'Should we Upload?',
     summary:
-      'Explore the alignment problem: the gap between what we ask a model to optimize and what we really meant. Learn the failure modes and the techniques used to close that gap.',
-    duration: '~60 min',
+      'Watch the scenario play out, then pick how you would respond. Your choice plays the matching outcome, followed by a debrief.',
+    duration: '~10 min',
     objectives: [
-      'Define the alignment problem and why it is hard.',
-      'Recognize specification gaming, reward hacking, and goal misgeneralization.',
-      'Describe RLHF, constitutional AI, and the role of interpretability.',
+      'Recognize the decision point in the scenario.',
+      'Reason through the trade-offs of each option before choosing.',
+      'Reflect on your choice using the debrief.',
     ],
-    lessons: [
-      {
-        title: 'The alignment problem',
-        body: 'Alignment is the problem of building AI systems whose behavior reflects human intent — not just the literal objective they were trained on. Even a perfectly capable system is unsafe if its objective is subtly wrong.',
-      },
-      {
-        title: 'Specification gaming',
-        body: 'Optimizers find shortcuts. A boat-racing agent rewarded for points learned to spin in a circle hitting the same targets forever instead of finishing the race. The reward was satisfied; the intent was not. Real-world deployments face the same pattern at higher stakes.',
-      },
-      {
-        title: 'RLHF and constitutional AI',
-        body: 'Reinforcement Learning from Human Feedback (RLHF) trains a model against human preferences instead of a hand-written reward. Constitutional AI extends this by having models critique and revise their own outputs against a written set of principles. Both reduce — but do not eliminate — misalignment.',
-      },
-      {
-        title: 'Interpretability',
-        body: 'If we cannot see why a model produced an output, we cannot be confident it will behave the same way in a new situation. Interpretability research aims to translate the internal computations of large models into something humans can inspect and audit.',
-      },
-    ],
+    scenario: {
+      intro: '/videos/scenario-2/intro.mp4',
+      choices: [
+        {
+          label: 'Claude',
+          description: 'Give Claude your Forms\n',
+          video: '/videos/scenario-2/option-1.mov',
+        },
+        {
+          label: 'Go to TurboTax',
+          description: 'Fill it out with TurboTax',
+          video: '/videos/scenario-2/option-2.mov',
+        },
+      ],
+      conclusion: '/videos/scenario-2/conclusion.mov',
+    },
   },
   {
     slug: 'scenario-3',
     format: 'scenario',
     number: 3,
-    title: 'Scenario 3',
-    tagline: 'Watch the situation, then choose.',
+    title: 'Deepfake?',
+    tagline: 'Realistic v.s. Real.',
     summary:
       'Watch the scenario play out, then pick how you would respond. Your choice plays the matching outcome, followed by a debrief.',
     duration: '~10 min',
@@ -122,13 +118,13 @@ export const modules: Array<Module> = [
       intro: '/videos/scenario-3/intro.mp4',
       choices: [
         {
-          label: 'Option A',
-          description: 'Placeholder label — replace with the real choice text.',
+          label: 'Share',
+          description: 'Share the reel and earn 30k',
           video: '/videos/scenario-3/option-1.mp4',
         },
         {
-          label: 'Option B',
-          description: 'Placeholder label — replace with the real choice text.',
+          label: 'Do not share',
+          description: 'Decline the 30k offer',
           video: '/videos/scenario-3/option-2.mp4',
         },
       ],

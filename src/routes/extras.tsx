@@ -6,7 +6,16 @@ export const Route = createFileRoute('/extras')({ component: Extras })
 
 function Extras() {
   return (
-    <div>
+    <div className="relative">
+      <div className="aurora">
+        <div className="aurora__blob aurora__blob--1" />
+        <div className="aurora__blob aurora__blob--2" />
+        <div className="aurora__blob aurora__blob--3" />
+        <div className="aurora__blob aurora__blob--4" />
+        <div className="aurora__blob aurora__blob--5" />
+        <div className="aurora__blob aurora__blob--6" />
+      </div>
+
       <section className="relative bg-mesh overflow-hidden border-b border-border">
         <div className="absolute inset-0 hairline-grid pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-20">
@@ -19,8 +28,7 @@ function Extras() {
             Extra resources.
           </h1>
           <p className="mt-8 max-w-xl text-lg text-fg-muted leading-relaxed">
-            A curated set of follow-on materials. Pick what fits — a talk, a
-            paper, or a 12-week deep dive.
+            A curated set of follow-on materials. Pick what fits.
           </p>
         </div>
       </section>

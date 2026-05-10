@@ -89,15 +89,15 @@ export const modules: Array<Module> = [
         {
           label: 'Claude',
           description: 'Give Claude your Forms\n',
-          video: '/videos/scenario-2/option-1.mov',
+          video: '/videos/scenario-2/option-1.mp4',
         },
         {
           label: 'Go to TurboTax',
           description: 'Fill it out with TurboTax',
-          video: '/videos/scenario-2/option-2.mov',
+          video: '/videos/scenario-2/option-2.mp4',
         },
       ],
-      conclusion: '/videos/scenario-2/conclusion.mov',
+      conclusion: '/videos/scenario-2/conclusion.mp4',
     },
   },
   {

@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ExtrasRouteImport } from './routes/extras'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ModulesIndexRouteImport } from './routes/modules/index'
+import { Route as SurveyPreRouteImport } from './routes/survey/pre'
+import { Route as SurveyPostRouteImport } from './routes/survey/post'
 import { Route as ModulesModuleIdRouteImport } from './routes/modules/$moduleId'
 
 const ExtrasRoute = ExtrasRouteImport.update({
@@ -29,6 +31,16 @@ const ModulesIndexRoute = ModulesIndexRouteImport.update({
   path: '/modules/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SurveyPreRoute = SurveyPreRouteImport.update({
+  id: '/survey/pre',
+  path: '/survey/pre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurveyPostRoute = SurveyPostRouteImport.update({
+  id: '/survey/post',
+  path: '/survey/post',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModulesModuleIdRoute = ModulesModuleIdRouteImport.update({
   id: '/modules/$moduleId',
   path: '/modules/$moduleId',
@@ -39,12 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/extras': typeof ExtrasRoute
   '/modules/$moduleId': typeof ModulesModuleIdRoute
+  '/survey/post': typeof SurveyPostRoute
+  '/survey/pre': typeof SurveyPreRoute
   '/modules/': typeof ModulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/extras': typeof ExtrasRoute
   '/modules/$moduleId': typeof ModulesModuleIdRoute
+  '/survey/post': typeof SurveyPostRoute
+  '/survey/pre': typeof SurveyPreRoute
   '/modules': typeof ModulesIndexRoute
 }
 export interface FileRoutesById {
@@ -52,20 +68,43 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/extras': typeof ExtrasRoute
   '/modules/$moduleId': typeof ModulesModuleIdRoute
+  '/survey/post': typeof SurveyPostRoute
+  '/survey/pre': typeof SurveyPreRoute
   '/modules/': typeof ModulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/extras' | '/modules/$moduleId' | '/modules/'
+  fullPaths:
+    | '/'
+    | '/extras'
+    | '/modules/$moduleId'
+    | '/survey/post'
+    | '/survey/pre'
+    | '/modules/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/extras' | '/modules/$moduleId' | '/modules'
-  id: '__root__' | '/' | '/extras' | '/modules/$moduleId' | '/modules/'
+  to:
+    | '/'
+    | '/extras'
+    | '/modules/$moduleId'
+    | '/survey/post'
+    | '/survey/pre'
+    | '/modules'
+  id:
+    | '__root__'
+    | '/'
+    | '/extras'
+    | '/modules/$moduleId'
+    | '/survey/post'
+    | '/survey/pre'
+    | '/modules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExtrasRoute: typeof ExtrasRoute
   ModulesModuleIdRoute: typeof ModulesModuleIdRoute
+  SurveyPostRoute: typeof SurveyPostRoute
+  SurveyPreRoute: typeof SurveyPreRoute
   ModulesIndexRoute: typeof ModulesIndexRoute
 }
 
@@ -92,6 +131,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ModulesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/survey/pre': {
+      id: '/survey/pre'
+      path: '/survey/pre'
+      fullPath: '/survey/pre'
+      preLoaderRoute: typeof SurveyPreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/survey/post': {
+      id: '/survey/post'
+      path: '/survey/post'
+      fullPath: '/survey/post'
+      preLoaderRoute: typeof SurveyPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/modules/$moduleId': {
       id: '/modules/$moduleId'
       path: '/modules/$moduleId'
@@ -106,6 +159,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExtrasRoute: ExtrasRoute,
   ModulesModuleIdRoute: ModulesModuleIdRoute,
+  SurveyPostRoute: SurveyPostRoute,
+  SurveyPreRoute: SurveyPreRoute,
   ModulesIndexRoute: ModulesIndexRoute,
 }
 export const routeTree = rootRouteImport

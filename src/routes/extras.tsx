@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
-import { resources } from '#/data/resources'
+import { resourceSections, type Resource } from '#/data/resources'
 
 export const Route = createFileRoute('/extras')({ component: Extras })
 
@@ -28,43 +28,71 @@ function Extras() {
             Extra resources.
           </h1>
           <p className="mt-8 max-w-xl text-lg text-fg-muted leading-relaxed">
-            A curated set of follow-on materials. Pick what fits.
+            A curated set of follow-on materials, grouped by what they're for.
           </p>
         </div>
       </section>
 
-      <section>
-        <div className="max-w-7xl mx-auto px-6 py-20">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-lg overflow-hidden">
-            {resources.map((r) => (
-              <li key={r.href}>
-                <a
-                  href={r.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group block h-full p-8 bg-bg hover:bg-surface-1 transition-colors"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">
-                      {r.kind}
-                    </span>
-                    <ArrowUpRight className="size-4 text-fg-subtle group-hover:text-fg group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
-                  </div>
-                  <h3 className="font-display tracking-display mt-8 text-2xl text-fg">
-                    {r.title}
-                  </h3>
-                  <p className="mt-2 font-mono text-xs text-fg-subtle">
-                    {r.source}
-                  </p>
-                  <p className="mt-4 text-fg-muted leading-relaxed text-[15px]">
-                    {r.description}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {resourceSections.map((section, i) => (
+        <section
+          key={section.title}
+          className={i > 0 ? 'border-t border-border' : ''}
+        >
+          <div className="max-w-7xl mx-auto px-6 py-20">
+            <div className="flex items-center gap-4 mb-10">
+              <span className="font-mono text-xs text-fg-subtle">
+                § {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="h-px flex-1 bg-border" />
+              <span className="eyebrow">{section.title}</span>
+            </div>
+            <div className="grid md:grid-cols-[1fr_2fr] gap-12 mb-10">
+              <div>
+                <h2 className="font-display tracking-display text-3xl md:text-4xl text-fg leading-tight">
+                  {section.title}
+                </h2>
+              </div>
+              {section.blurb ? (
+                <p className="text-fg-muted leading-relaxed text-lg max-w-2xl">
+                  {section.blurb}
+                </p>
+              ) : null}
+            </div>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-lg overflow-hidden">
+              {section.resources.map((r) => (
+                <ResourceCard key={r.href} resource={r} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
     </div>
+  )
+}
+
+function ResourceCard({ resource: r }: { resource: Resource }) {
+  return (
+    <li>
+      <a
+        href={r.href}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="group block h-full p-8 bg-bg hover:bg-surface-1 transition-colors"
+      >
+        <div className="flex items-start justify-between">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">
+            {r.kind}
+          </span>
+          <ArrowUpRight className="size-4 text-fg-subtle group-hover:text-fg group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+        </div>
+        <h3 className="font-display tracking-display mt-8 text-2xl text-fg">
+          {r.title}
+        </h3>
+        <p className="mt-2 font-mono text-xs text-fg-subtle">{r.source}</p>
+        <p className="mt-4 text-fg-muted leading-relaxed text-[15px]">
+          {r.description}
+        </p>
+      </a>
+    </li>
   )
 }

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ClipboardList } from 'lucide-react'
 import { modules } from '#/data/modules'
 import { JudgmentDeck } from '#/components/JudgmentDeck'
 
@@ -31,6 +31,21 @@ function ModulesIndex() {
           <p className="mt-8 max-w-xl text-lg text-fg-muted leading-relaxed">
             Watch the scenarios presented and follow with your best judgement.
           </p>
+
+          <div className="mt-10 inline-flex items-center gap-4 rounded-md border border-border bg-surface-1/60 backdrop-blur-sm px-5 py-4">
+            <ClipboardList className="size-4 text-fg-subtle" />
+            <div className="text-sm">
+              <span className="text-fg">Take the 1-minute pre-course survey</span>
+              <span className="text-fg-subtle"> · optional baseline before you start.</span>
+            </div>
+            <Link
+              to="/survey/pre"
+              className="btn-secondary inline-flex items-center gap-2 px-4 py-2 rounded-md font-medium text-xs"
+            >
+              Start survey
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
